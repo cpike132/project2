@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>GamePulse — новости и оценки игр</title>
+<link rel="icon" href="logo.png" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="logo-row">
+    <img src="logo.png" alt="logo" class="logo" />
+    <div class="brand">
+      <div class="title">GamePulse</div>
+      <div class="tag">Новости · Рецензии · Релизы</div>
+    </div>
+  </div>
+  <nav class="nav">
+    <button class="nav-btn" data-target="home">Главная</button>
+    <button class="nav-btn" data-target="catalog">Карточки</button>
+    <button class="nav-btn" data-target="releases">Релизы</button>
+    <button class="nav-btn" data-target="bonuses">Бонусы</button>
+    <button class="nav-btn" data-target="contacts">Контакты</button>
+    <div class="spacer"></div>
+    <button id="loginBtn" class="cta">Войти</button>
+  </nav>
+</header>
+
+<main id="app">
+  <!-- Home / Slider -->
+  <section id="home" class="page active">
+    <div class="slider" id="slider">
+      <div class="slides">
+        <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1606312619347-58b3f49c3bfb?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=1b2b0d8f0a2c8a6e4e3a9b1d1f3a6e6f')">
+          <div class="slide-caption">
+            <h2>Рецензия: Galactic Rift — 9.2</h2>
+            <p>Атмосферный космический шутер, обещающий сотни часов контента.</p>
+          </div>
+        </div>
+        <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=7b4e7b95c3f2a8e08c6b1a9f0b7f2c1a')">
+          <div class="slide-caption">
+            <h2>Топ-5: самые дорогие игры</h2>
+            <p>Видеообзор и разбор клубка затрат преследующих AAA-проекты.</p>
+          </div>
+        </div>
+        <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1511512580421-5f3d5e3a5a62?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=9c6d1b2c3a4f5b6d7e8f1a2b3c4d5e6f')">
+          <div class="slide-caption">
+            <h2>Новости: крупное DLC выходит завтра</h2>
+            <p>Подписка на обновления и ранний доступ — подробности внутри.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slider-controls">
+        <button id="prevSlide" class="icon-btn">‹</button>
+        <div class="dots" id="dots"></div>
+        <button id="nextSlide" class="icon-btn">›</button>
+      </div>
+    </div>
+
+    <section class="highlights">
+      <div class="col">
+        <h3>Видео: самые дорогие проекты</h3>
+        <div class="video-card">
+          <video controls poster="" src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"></video>
+          <div class="vmeta">
+            <strong>Разбор затрат AAA</strong>
+            <p>12 минут — инфографика и интервью.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <h3>Последние обзоры</h3>
+        <div class="reviews-list" id="reviewList"></div>
+      </div>
+    </section>
+  </section>
+
+  <!-- Catalog -->
+  <section id="catalog" class="page">
+    <div class="toolbar">
+      <input id="search" placeholder="Поиск игр..." />
+      <select id="sort">
+        <option value="new">По новизне</option>
+        <option value="top">По оценке</option>
+      </select>
+      <button id="addProduct" class="btn">Добавить игру</button>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <!-- Releases -->
+  <section id="releases" class="page">
+    <h2>Скоро в релизе</h2>
+    <div class="releases-grid" id="releasesGrid"></div>
+  </section>
+
+  <!-- Bonuses + mini-game -->
+  <section id="bonuses" class="page">
+    <h2>Бонусы и мини-игра</h2>
+    <div class="bonus-panel">
+      <div class="wallet">
+        <h3>Баланс бонусов</h3>
+        <div id="bonusBalance">0</div>
+        <div class="controls">
+          <button id="claimBtn" class="btn">Получить бонус за вход</button>
+          <button id="playMini" class="btn primary">Играть</button>
+        </div>
+      </div>
+      <div class="mini-game" id="miniGame">
+        <h4>Кликер: собери 10 очков</h4>
+        <div id="gameArea">
+          <button id="clickerBtn" class="big-btn">Клик!</button>
+          <div>Счёт: <span id="score">0</span></div>
+        </div>
+        <div class="game-controls">
+          <button id="resetGame" class="btn">Сброс</button>
+        </div>
+      </div>
+    </div>
+    <p class="hint">Бонусы можно тратить в профиле: на отметки "рекомендовано", ранний доступ и уникальные аватары.</p>
+  </section>
+
+  <!-- Contacts / Card detail -->
+  <section id="contacts" class="page">
+    <div class="contact-wrap">
+      <div class="contact-card">
+        <h2>Отдел продаж</h2>
+        <form id="contactForm" class="form">
+          <input name="name" placeholder="Имя" required/>
+          <input name="email" placeholder="Email" type="email" required/>
+          <textarea name="message" placeholder="Сообщение" rows="4" required></textarea>
+          <div class="form-row">
+            <button class="btn primary" type="submit">Отправить</button>
+            <button class="btn" type="button" id="openSupport">Поддержка в чате</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="detail-card" id="detailCard">
+        <h3 id="detailTitle">Название игры</h3>
+        <div class="detail-body">
+          <p id="detailDesc">Описание карточки. Контактная информация и детали релиза.</p>
+          <div class="detail-meta">
+            <div>Разработчик: <span id="detailDev">Studio X</span></div>
+            <div>Дата релиза: <span id="detailDate">—</span></div>
+            <a id="toCardPage" class="btn" href="card.html">Подробнее (страница карточки)</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Floating login/register modal -->
+<div id="authModal" class="modal hidden" aria-hidden="true">
+  <div class="modal-panel">
+    <button class="close" id="closeAuth">×</button>
+    <div class="auth-tabs">
+      <button class="tab active" data-mode="login">Вход</button>
+      <button class="tab" data-mode="register">Регистрация</button>
+    </div>
+    <form id="authForm" class="form">
+      <input name="username" placeholder="Логин / Email" required />
+      <input name="password" placeholder="Пароль" type="password" required />
+      <div id="extraReg" class="hidden">
+        <input name="email" placeholder="Email" type="email" />
+      </div>
+      <div class="form-row">
+        <button class="btn primary" type="submit">Отправить</button>
+        <button class="btn" type="button" id="guestBtn">Гость</button>
+      </div>
+    </form>
+    <div class="auth-foot">Вход не сохраняет данные — демо режим.</div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div>© GamePulse 2026</div>
+  <div class="socials">
+    <button class="icon-btn small" id="openFb">F</button>
+    <button class="icon-btn small" id="openTg">T</button>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>

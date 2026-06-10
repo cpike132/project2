@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Карточка игры — GamePulse</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="topbar" style="position:static">
+  <div style="display:flex;align-items:center;gap:10px;padding:10px">
+    <img src="logo.png" style="width:40px;height:40px" alt="logo"/>
+    <div style="color:#e9eef6">GamePulse — Карточка игры</div>
+  </div>
+</header>
+
+<main style="max-width:900px;margin:20px auto;padding:12px">
+  <article class="card" style="padding:18px">
+    <h1 id="cardTitle">Galactic Rift</h1>
+    <div style="display:flex;gap:12px;align-items:flex-start">
+      <div style="flex:1">
+        <img src="https://picsum.photos/seed/gal/800/420" style="width:100%;border-radius:10px" />
+        <h3>Описание</h3>
+        <p>Galactic Rift — эпический космический шутер с процедурно-генерируемыми системами, глубокими механиками кораблей и кооперативным режимом.</p>
+        <h4>Контакты разработчика</h4>
+        <p>Studio: NebulaWorks<br/>Email: contact@nebulaworks.example</p>
+      </div>
+      <aside style="width:260px">
+        <div class="detail-card">
+          <div>Цена: <strong>$59.99</strong></div>
+          <div>Оценка: <strong>9.2</strong></div>
+          <div style="margin-top:8px">
+            <button class="btn primary" onclick="alert('Купить в демо нельзя')">Купить</button>
+            <button class="btn" onclick="location.href='index.html'">Назад</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </article>
+</main>
+
+<footer class="footer" style="position:static;margin-top:20px">
+  <div>© GamePulse 2026</div>
+</footer>
+</body>
+</html>
